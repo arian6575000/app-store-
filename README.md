@@ -4,14 +4,16 @@ Static app store website (plain HTML, CSS and JS, no build step). Host it with G
 
 ## Structure
 
-- `index.html`: page shell and the liquid glass SVG filter
-- `css/style.css`: theme, glass, animations
-- `js/data.js`: all app data (names, benefits, release notes, colours)
-- `js/app.js`: routing (`#/` and `#/app/<id>`), rendering, animations
+- `index.html`: page shell
+- `css/style.css`: light gradient theme, glass, animations
+- `js/data.js`: all store data (apps, features, release notes, colours)
+- `js/app.js`: routing (`#/` and `#/app/<id>`), rendering, animated SVG illustrations
 
 ## Add or edit an app
 
-Edit `js/data.js`. Each app needs `id`, `name`, `category`, `icon`, `colors`, `version`, `about`, `benefits` and `releases`.
+Edit `js/data.js`. Each app needs `id`, `name`, `category`, `icon`, `colors`, `tagline`, `version`, `about`, `features` and `releases`.
+
+Each feature becomes one section on the app page: text and a checklist on one side, an animated illustration on the other (sides alternate). Pick the illustration with `art`: `ruler`, `calendar`, `wallet`, `offline`, `devices`, `shield`, `bolt`, `chart`, `box`, `users`, `home`, `phone`, `file`, `palette`, `book`, `gamepad`.
 
 ## Add real screenshots
 
