@@ -183,7 +183,7 @@
           '<span class="badge">' + esc(a.category) + '</span><span class="badge">' + esc(a.platform) + '</span></div></div>' +
         '<div class="d-actions">' +
           '<button class="btn-dl" id="dl">' + svg('download') + 'Download v' + esc(a.version) + '</button>' +
-          '<div class="verified">' + svg('check') + 'Checksum verified</div>' +
+          (a.sha256 ? '<div class="verified">' + svg('check') + 'Checksum verified</div>' : '') +
         '</div>' +
       '</section>' +
       '<div class="facts" style="' + colorsStyle(a) + '">' +
