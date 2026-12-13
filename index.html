@@ -11,6 +11,7 @@
   <link rel='preconnect' href='https://fonts.gstatic.com' crossorigin>
   <link href='https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Instrument+Sans:wght@400;500;600;700&display=swap' rel='stylesheet'>
   <link rel='stylesheet' href='css/style.css'>
+  <link rel='stylesheet' href='css/store.css'>
 </head>
 <body>
   <div class='bg' aria-hidden='true'>
@@ -24,6 +25,10 @@
       <span class='brand-mark'><svg viewBox='0 0 24 24'><path d='M6 8h12l-1 11H7z'/><path d='M9 8a3 3 0 0 1 6 0'/></svg></span>
       <span class='brand-name' id='brandName'>Nova Store</span>
     </a>
+    <label class='nav-search'>
+      <svg viewBox='0 0 24 24' aria-hidden='true'><circle cx='11' cy='11' r='7'/><path d='m21 21-4.3-4.3'/></svg>
+      <input id='q' type='search' placeholder='Search apps' autocomplete='off' aria-label='Search apps'>
+    </label>
     <span class='nav-note'>Android apps</span>
   </header>
 
@@ -33,6 +38,7 @@
   <div class='toast glass' id='toast' role='status' aria-live='polite'></div>
 
   <script src='js/data.js'></script>
+  <script src='js/art.js'></script>
   <script src='js/app.js'></script>
 </body>
 </html>
