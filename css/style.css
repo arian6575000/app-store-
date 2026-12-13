@@ -50,7 +50,7 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round
 .nav-note { font-size: 14px; color: var(--muted); font-weight: 500; }
 
 /* ---------- layout ---------- */
-main { width: min(1160px, calc(100% - 40px)); margin: 0 auto; padding: 96px 0 30px; outline: none; }
+main { width: min(1160px, calc(100% - 40px)); margin: 0 auto; padding: 96px 0 30px; outline: none; overflow-x: clip; }
 .foot { text-align: center; color: var(--muted); font-size: 14px; padding: 30px 16px 44px; }
 .sec { margin-top: 10px; }
 h2.title { font: 800 clamp(32px, 4.8vw, 56px)/1.02 var(--display); letter-spacing: -0.035em; }
@@ -154,8 +154,8 @@ h2.title { font: 800 clamp(32px, 4.8vw, 56px)/1.02 var(--display); letter-spacin
 .pts li { display: flex; align-items: flex-start; gap: 12px; font-weight: 500; }
 .pts li svg { flex: none; width: 26px; height: 26px; padding: 5px; border-radius: 9px; color: #fff; background: linear-gradient(135deg, var(--c1), var(--c2)); stroke-width: 2.6; }
 .feat-art { position: relative; border-radius: 46px; padding: clamp(8px, 2vw, 24px); background: linear-gradient(145deg, color-mix(in srgb, var(--c1) 15%, #fff), color-mix(in srgb, var(--c2) 18%, #fff)); border: 1px solid #fff; box-shadow: var(--shadow); transform: translateY(var(--py, 0px)); }
-.art { width: 100%; height: auto; display: block; overflow: visible; }
-.rv .feat-text > *, .rv .pts li { opacity: 0; transform: translateX(var(--dx, -46px)); transition: opacity 0.9s var(--ease), transform 0.9s var(--ease); }
+.art { width: 100%; height: auto; display: block; overflow: visible; stroke: none; }
+.rv .feat-text > *, .rv .pts li { opacity: 0; transform: translate(var(--dx, -46px), var(--dy, 0px)); transition: opacity 0.9s var(--ease), transform 0.9s var(--ease); }
 .rv.flip { --dx: 46px; }
 .rv .feat-text > p { transition-delay: 0.1s; }
 .rv .pts li { transition-delay: calc(0.25s + var(--k) * 0.1s); }
@@ -281,6 +281,7 @@ section.block { margin-top: clamp(56px, 9vw, 110px); }
   .d-stage { min-height: 420px; }
   .feat { grid-template-columns: 1fr; }
   .feat.flip .feat-art { order: 0; }
+  .feat.rv, .feat.rv.flip { --dx: 0px; --dy: 26px; }
   .facts { grid-template-columns: repeat(2, 1fr); }
   .fact:nth-child(3) { border-left: 0; }
   .fact:nth-child(n + 3) { border-top: 1px solid rgba(28, 22, 54, 0.1); }
