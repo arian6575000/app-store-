@@ -1,0 +1,51 @@
+name: Publish APK to Nova Store
+description: Uploads a built APK to a release of the store repo and updates apps/<app-id>.json so the store site and the in-app updater see it.
+inputs:
+  app-id:
+    description: Store id of the app (same as the id in js/data.js), for example darzihub
+    required: true
+  apk:
+    description: Path or pattern of the APK, for example android/app/build/outputs/apk/release/*.apk
+    required: true
+  app-json:
+    description: Path to the Expo app.json (version and package are read from it)
+    required: true
+  token:
+    description: Fine-grained token with Contents read and write on the store repo only
+    required: true
+  new:
+    description: What is new, items separated by a new line or a | sign
+    required: false
+    default: ''
+  improved:
+    description: What is improved, same format
+    required: false
+    default: ''
+  fixed:
+    description: What is fixed, same format
+    required: false
+    default: ''
+  mandatory:
+    description: Set to true to force this update on installed apps
+    required: false
+    default: 'false'
+  store-repo:
+    description: Store repository as owner/name
+    required: false
+    default: arian6575000/app-store-
+runs:
+  using: composite
+  steps:
+    - name: Publish
+      shell: bash
+      env:
+        APP_ID: ${{ inputs.app-id }}
+        APK: ${{ inputs.apk }}
+        APP_JSON: ${{ inputs.app-json }}
+        STORE_TOKEN: ${{ inputs.token }}
+        NOTES_NEW: ${{ inputs.new }}
+        NOTES_IMPROVED: ${{ inputs.improved }}
+        NOTES_FIXED: ${{ inputs.fixed }}
+        MANDATORY: ${{ inputs.mandatory }}
+        STORE_REPO: ${{ inputs.store-repo }}
+      run: node "${{ github.action_path }}/publish.mjs"
